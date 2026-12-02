@@ -58,6 +58,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/DeusiSantos/mapas-artur.git"
+    "url": "git+https://github.com/DeusiSantos/mapas-artur.git"
   }
 }
