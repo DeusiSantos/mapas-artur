@@ -1,6 +1,6 @@
 {
   "name": "mapas-artur",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Módulo de clima para React: meteorologia climática, mapa por província, tempo e alertas de Angola.",
   "private": true,
   "license": "UNLICENSED",
