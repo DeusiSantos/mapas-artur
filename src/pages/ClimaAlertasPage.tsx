@@ -8,7 +8,7 @@ import { WEATHER_THRESHOLDS as T, type WeatherAlertKind, type WeatherAlertSeveri
 import { LevelBadge, LoadState, Panel, RefreshButton, SourceNote } from '../components/ClimateUi';
 import { KINDS, LEVELS, formatDay } from '../components/levels';
 import { useClimaPaths } from '../config';
-import { PageHeader, Select, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui';
+import { Select, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui';
 
 const KIND_KEYS = Object.keys(KINDS) as WeatherAlertKind[];
 const LEVEL_KEYS: WeatherAlertSeverity[] = ['critical', 'warning', 'minor'];
@@ -36,7 +36,6 @@ export default function ClimaAlertasPage() {
 
   return (
       <div className="space-y-6">
-        <PageHeader title="Alertas Climáticos" subtitle="Chuva, cheias, seca, calor e vento, do nível leve ao crítico" />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
             <Select value={kind} onChange={(e) => setKind(e.target.value as WeatherAlertKind | 'all')} aria-label="Tipo de alerta" className="w-full sm:w-48" options={[{ value: 'all', label: 'Todos os tipos' }, ...KIND_KEYS.map((k) => ({ value: k, label: KINDS[k].label }))]} />

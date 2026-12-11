@@ -7,7 +7,7 @@ import { isRainingNow } from '../lib/rainToday';
 import { describeWeather, formatNumber, formatTemp, type TempUnit } from '../lib/weatherCodes';
 import { AlertList, LevelBadge, LoadState, Panel, RefreshButton, SourceNote, UnitToggle } from '../components/ClimateUi';
 import { formatDay } from '../components/levels';
-import { PageHeader, Select, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tabs } from '../components/ui';
+import { Select, Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tabs } from '../components/ui';
 import { useTempUnit } from '../components/useTempUnit';
 import { WeatherIcon } from '../components/WeatherIcon';
 import { HourStrip } from '../components/HourStrip';
@@ -112,7 +112,6 @@ export default function ProvinciaClimaPage() {
 
   return (
       <div className="space-y-6">
-        <PageHeader title="Clima por Província" subtitle="Condições actuais, histórico de 24 horas e previsão" />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Select value={name} onChange={(e) => setParams({ p: e.target.value })} aria-label="Província" className="w-full sm:w-64" options={NAMES.map((n) => ({ value: n, label: n }))} />
           <div className="flex items-center gap-2">

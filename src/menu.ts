@@ -15,7 +15,7 @@ export function climaMenu(basePath = '/clima'): ClimaMenuItem {
     href: base || '/',
     icon: CloudSun,
     children: [
-      { label: 'Sala Crítica', href: base || '/' },
+      { label: 'Meteorologia Climática', href: base || '/' },
       { label: 'Tempo por Província', href: `${base}/provincia` },
       { label: 'Alertas Climáticos', href: `${base}/alertas` },
     ],

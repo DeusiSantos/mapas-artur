@@ -389,8 +389,8 @@ function KPICard({ title, value, subtitle, icon, accent }) {
     ] })
   ] });
 }
-function PageHeader({ title, subtitle }) {
-  return /* @__PURE__ */ jsxs("header", { children: [
+function PageHeader({ title, subtitle, className }) {
+  return /* @__PURE__ */ jsxs("header", { className, children: [
     /* @__PURE__ */ jsx("h1", { className: "font-display text-xl font-bold text-foreground", children: title }),
     /* @__PURE__ */ jsx("p", { className: "text-sm text-muted-foreground", children: subtitle })
   ] });
@@ -857,7 +857,7 @@ function SalaCriticaPage() {
   const critical = (data == null ? void 0 : data.alerts.filter((a) => a.severity === "critical")) ?? [];
   const provinces = ((data == null ? void 0 : data.provinces) ?? []).filter((p) => normalizeName(p.name).includes(normalizeName(search))).sort((a, b) => LEVEL_RANK[a.level ?? "none"] - LEVEL_RANK[b.level ?? "none"] || a.name.localeCompare(b.name, "pt"));
   return /* @__PURE__ */ jsxs("div", { ref: room, className: "space-y-6 overflow-auto bg-background [&:fullscreen]:p-6", children: [
-    /* @__PURE__ */ jsx(PageHeader, { title: "Sala Crítica do Clima", subtitle: "Tempo actual e alertas das províncias de Angola" }),
+    /* @__PURE__ */ jsx(PageHeader, { className: "hidden [:fullscreen>&]:block", title: "Meteorologia Climática", subtitle: "Tempo actual e alertas das províncias de Angola" }),
     /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3", children: [
       /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
         data && /* @__PURE__ */ jsxs(Badge, { className: "gap-1.5 border-success/50 bg-success/10 text-success", children: [
@@ -1107,7 +1107,6 @@ function ProvinciaClimaPage() {
   const range = (from, to) => Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
   const hourlyMessage = hourly.isError ? "Não foi possível obter os dados horários." : "A carregar…";
   return /* @__PURE__ */ jsxs("div", { className: "space-y-6", children: [
-    /* @__PURE__ */ jsx(PageHeader, { title: "Clima por Província", subtitle: "Condições actuais, histórico de 24 horas e previsão" }),
     /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3", children: [
       /* @__PURE__ */ jsx(Select, { value: name, onChange: (e) => setParams({ p: e.target.value }), "aria-label": "Província", className: "w-full sm:w-64", options: NAMES.map((n) => ({ value: n, label: n })) }),
       /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2", children: [
@@ -1181,7 +1180,6 @@ function ClimaAlertasPage() {
     ...Object.fromEntries(LEVEL_KEYS.map((l) => [l, (data == null ? void 0 : data.alerts.filter((a) => a.kind === k && a.severity === l).length) ?? 0]))
   }));
   return /* @__PURE__ */ jsxs("div", { className: "space-y-6", children: [
-    /* @__PURE__ */ jsx(PageHeader, { title: "Alertas Climáticos", subtitle: "Chuva, cheias, seca, calor e vento, do nível leve ao crítico" }),
     /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-center justify-between gap-3", children: [
       /* @__PURE__ */ jsxs("div", { className: "flex w-full flex-wrap gap-2 sm:w-auto", children: [
         /* @__PURE__ */ jsx(Select, { value: kind, onChange: (e) => setKind(e.target.value), "aria-label": "Tipo de alerta", className: "w-full sm:w-48", options: [{ value: "all", label: "Todos os tipos" }, ...KIND_KEYS.map((k) => ({ value: k, label: KINDS[k].label }))] }),
@@ -1295,7 +1293,7 @@ function climaMenu(basePath = "/clima") {
     href: base || "/",
     icon: CloudSun,
     children: [
-      { label: "Sala Crítica", href: base || "/" },
+      { label: "Meteorologia Climática", href: base || "/" },
       { label: "Tempo por Província", href: `${base}/provincia` },
       { label: "Alertas Climáticos", href: `${base}/alertas` }
     ]

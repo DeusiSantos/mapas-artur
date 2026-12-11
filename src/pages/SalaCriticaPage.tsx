@@ -34,7 +34,8 @@ export default function SalaCriticaPage() {
 
   return (
       <div ref={room} className="space-y-6 overflow-auto bg-background [&:fullscreen]:p-6">
-        <PageHeader title="Sala Crítica do Clima" subtitle="Tempo actual e alertas das províncias de Angola" />
+        {/* O título da página já está no cabeçalho do sistema (UI-15/16); só aparece em ecrã inteiro, onde esse cabeçalho não se vê. */}
+        <PageHeader className="hidden [:fullscreen>&]:block" title="Meteorologia Climática" subtitle="Tempo actual e alertas das províncias de Angola" />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {data && (

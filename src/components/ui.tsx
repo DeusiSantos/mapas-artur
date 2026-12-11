@@ -80,9 +80,9 @@ export function KPICard({ title, value, subtitle, icon, accent }: { title: strin
   );
 }
 
-export function PageHeader({ title, subtitle }: { title: string; subtitle: string }) {
+export function PageHeader({ title, subtitle, className }: { title: string; subtitle: string; className?: string }) {
   return (
-    <header>
+    <header className={className}>
       <h1 className="font-display text-xl font-bold text-foreground">{title}</h1>
       <p className="text-sm text-muted-foreground">{subtitle}</p>
     </header>

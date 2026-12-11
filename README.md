@@ -2,7 +2,7 @@
 
 Módulo de **clima de Angola para projectos React**. Instala-se e fica com:
 
-- **Sala Crítica**: indicadores, mapa das 18 províncias (temperatura, chuva, probabilidade, humidade, vento e alertas), lista de alertas e tabela do tempo actual
+- **Meteorologia Climática** (antes Sala Crítica): indicadores, mapa das 18 províncias (temperatura, chuva, probabilidade, humidade, vento e alertas), lista de alertas e tabela do tempo actual
 - **Tempo por Província**: tempo actual, histórico e previsão de 24 horas, 7 dias e gráficos
 - **Alertas Climáticos**: chuva, cheias, seca, calor e vento, em três níveis (leve, aviso e crítico)
 - **Chuva Hoje**: cartão resumido para o dashboard, com animação quando está a chover
@@ -116,7 +116,7 @@ Se as rotas precisarem de login, proteja-as no seu projecto:
 
 | Rota | Ecrã |
 |---|---|
-| `/clima` | Sala Crítica |
+| `/clima` | Meteorologia Climática |
 | `/clima/provincia?p=Luanda` | Tempo por Província |
 | `/clima/alertas` | Alertas Climáticos |
 
@@ -127,7 +127,7 @@ Pode usar outro caminho, por exemplo `/tempo`, desde que o mesmo valor vá no `p
 | Exportação | Para quê |
 |---|---|
 | `ClimaRoutes` | Todas as rotas |
-| `SalaCritica` | Só a sala crítica |
+| `SalaCritica` | Só a Meteorologia Climática |
 | `TempoPorProvincia` | Só o tempo por província |
 | `AlertasClimaticos` | Só os alertas |
 | `MapaClima` | Só o mapa |

@@ -35,7 +35,8 @@ export declare function KPICard({ title, value, subtitle, icon, accent }: {
     icon: ReactNode;
     accent: string;
 }): import("react").JSX.Element;
-export declare function PageHeader({ title, subtitle }: {
+export declare function PageHeader({ title, subtitle, className }: {
     title: string;
     subtitle: string;
+    className?: string;
 }): import("react").JSX.Element;
